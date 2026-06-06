@@ -1,0 +1,114 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pagina-principal.css">
+
+    <link rel="stylesheet" href="../css/panel-administrador.css">
+
+    <title>Panel Admin. Billetera Virtual</title>
+</head>
+<body>
+    <header>
+        <h1>Panel Admin. Billetera Virtual</h1>
+    </header>
+    <main id="admin-tabla">
+        <!-- <article class="contenedor-filtros">
+
+            <label for="input-usuario">
+                Buscar por Alias:
+            </label>
+            <input type="text" id="input-usuario" placeholder="Alias">
+        </article> -->
+       <section  id="transferencias-seccion" class="pestana activo">
+            <table class="contenedor-transferencias">
+                 <thead>
+                    <tr>
+                        <th scope="col">Emisor</th>
+                        <th scope="col">Receptor</th>
+                        <th scope="col">Monto</th>
+                        <th scope="col">Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td scope="row"><strong>emisor.123</strong></td>
+                        <td scope="row"><strong>receptor.123</strong></td>
+                        <td scope="row"><time datetime="">Hoy</time></td>
+                        <td scope="row">9999999</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="cuentas-seccion" class="pestana inactivo">
+            <table class="contenedor-cuentas">
+                 <thead>
+                    <tr>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Alias</th>
+                        <th scope="col">Creación</th>
+                        <th scope="col">Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td scope="row"><img src="../img/ejemplo.jpg" alt="Imagen de Perfil" /></td>
+                        <td scope="row"><strong>emisor.123</strong></td>
+                        <td scope="row"><time datetime="">Hoy</time></td>
+                        <td scope="row">9999999</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <nav class="botones-paginas">
+            <button id="btn-transferencias" class="btn-cambio-pagina" >Transferencias</button>
+            <button id="btn-cuentas" class="btn-cambio-pagina" >Cuentas</button>
+        </nav>
+    </footer>
+</body>
+<script>
+    const botones = document.querySelectorAll('.btn-cambio-pagina');   
+    const pestanas = document.querySelectorAll('.pestana');
+    function cambiarPanel(id){
+        switch (id){
+            case ("btn-transferencias"):
+                pestanas.forEach(pestana =>{
+                    if (pestana.id === "transferencias-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+            case ("btn-cuentas"):
+                pestanas.forEach(pestana =>{
+                    if (pestana.id === "cuentas-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+        }
+
+    }
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", e=>{
+            const id = e.target.id;
+            cambiarPanel(id);
+        });
+        
+    })
+    
+    ;
+</script>
+</html>

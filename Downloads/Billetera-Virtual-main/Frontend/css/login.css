@@ -1,0 +1,53 @@
+.formulario{
+    background-color: white;
+    display:flex;
+    flex-direction: column;
+    gap:1em;
+    align-items: center;
+    justify-content: center;
+    height:100%;
+    width: 100%;
+    padding: 3em;
+    border-radius: var(--br-componentes) ;
+}
+
+.rol-input, .usuario-input, .contraseña-input{
+    text-align: center;
+}
+
+.btn-login{
+    min-height:var(--altura-botones);
+}
+
+p{
+    margin-bottom: 1em;
+}
+ 
+@media (min-width: 700px) {
+    .formulario{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        grid-template-rows: repeat(3, auto);
+    }    
+
+    input,select, button[type="submit"]{
+        width: 50%;
+    }
+    h2{
+        grid-column: -1 / 1;
+    }
+    label[for="rol"]{
+        width:50%;
+        grid-column: 1 / -1;
+    
+    }
+    .btn-login{
+        grid-column: 1 / -1;
+    }
+
+    p{
+        margin-bottom: 2em;
+    }
+
+}

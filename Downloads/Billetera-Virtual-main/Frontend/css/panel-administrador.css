@@ -1,0 +1,67 @@
+.contenedor-transferencias, .contenedor-cuentas{
+    height: 100%;
+}
+
+table{
+    width:100%;
+    padding:1em;
+    display: flex;
+    flex-direction: column;
+    gap:2em;
+}
+
+tbody,thead{
+    flex:1;
+}
+
+thead{
+    max-height: 5%;
+}
+
+
+tr{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+tr img{
+    width: 50px;
+    height: auto;
+    border-radius: 50%;
+}
+
+td,th{
+    display: flex;
+    flex:1;
+    margin-left: .5em;
+    overflow-x:auto;
+    align-items: center;
+}
+
+th{
+    justify-content: left;
+}
+
+@media  (min-width:700px) {
+    thead{
+        font-size: 2rem;
+        flex: 1;
+        margin-bottom:1em;
+    }
+
+    tr{
+        display: flex;
+        justify-content: space-evenly;
+    }
+
+    tr td:first-child img{
+        margin-left: 1em;
+    }
+
+    td, th{
+        margin-left:0;
+        padding: .3em 0 .3em 10px;
+    }
+
+
+}

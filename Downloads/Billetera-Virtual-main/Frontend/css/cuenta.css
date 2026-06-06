@@ -1,0 +1,93 @@
+.contenedor-cuenta {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-datos-cuenta,
+.contenedor-btn-cuenta {
+    align-items: center;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor-datos-cuenta {
+    justify-content: space-evenly;
+    height: 55%;
+    gap: 2em;
+
+}
+
+.contenedor-btn-cuenta {
+    height: 35%;
+    column-gap: 3em;
+    row-gap: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+}
+
+.foto-perfil {
+    margin-top: 10%;
+    min-width: 10%;
+    height: auto;
+    max-width: 100px;
+    border-radius: 50%;
+}
+
+.alias {
+    font-size: 1.1rem;
+}
+
+#btn-modo-oscuro {
+    min-height: var(--altura-botones);
+}
+
+#btn-eliminar-cuenta {
+    transition: .3s ease-in-out;
+}
+
+#btn-eliminar-cuenta:hover {
+    color: red;
+}
+
+@media (min-width:700px) {
+    .contenedor-cuenta {
+        flex-direction: row;
+        justify-content: space-evenly;
+
+    }
+
+    .contenedor-datos-cuenta {
+        gap:3em;
+    }
+
+    .alias,.saldo,.fecha-creacion{
+        font-size:1.5rem;
+        
+    }
+    #btn-modo-oscuro{
+        margin-top:auto;
+    }
+    .contenedor-btn-cuenta {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .contenedor-datos-cuenta,
+    .contenedor-btn-cuenta {
+        height: 70%;
+        flex: 1;
+        max-width: 40%;
+    }
+
+    .foto-perfil {
+        margin-top: 0;
+        max-width: 150px;
+    }
+}
