@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Billetera Virtual</title>
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <header></header>
+    <main>
+        <form method="POST" action="../html/pagina-principal.html" class="formulario" >
+            <h2>Inicio de Sesión</h2>
+                <label for="usuario">
+                    <p>Usuario</p>
+                    <input id="usuario" class="usuario-input" type="text" required>
+                </label>
+            
+                <label for="contraseña">
+                    <p>Contraseña</p>
+                    <input id="contraseña" class="contraseña-input" type="password" required>
+                </label>
+            
+                <label for="rol">
+                    <p>Rol</p>
+                    <select id="rol" class="rol-input" required>
+                        <option value="alumno" selected>Alumno</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </label>
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </form>
+        <p><a href="../html/register.html">¿No tenés cuenta? Regístrate aquí</a></p>
+    </main>
+   <footer>
+   </footer>
+</body>
+</html>

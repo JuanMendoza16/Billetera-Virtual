@@ -1,0 +1,12 @@
+* {
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+select {
+  -webkit-appearance: none; /* Safari and Chrome */
+  -moz-appearance: none;    /* Firefox */
+  appearance: none;         /* Standard */
+  background-image: none;   /* Removes background images used as arrows in some frameworks */
+}

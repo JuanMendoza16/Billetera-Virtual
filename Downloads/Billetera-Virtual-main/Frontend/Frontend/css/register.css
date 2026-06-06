@@ -1,0 +1,53 @@
+.formulario{
+    font-size:inherit;
+    background-color: white;
+    display:flex;
+    flex-direction: column;
+    gap:1em;
+    align-items: center;
+    justify-content: center;
+    height:100%;
+    width: 100%;
+    padding: 2em 1em;
+    border-radius: var(--br-componentes) ;
+}
+
+
+.rol-input{
+    text-align: center;
+}
+.btn-login{
+    min-height: var(--altura-botones);
+    width:100%;
+    margin-top:1em;
+}
+select{
+    text-wrap: none;
+}
+@media (min-width: 700px) {
+    .formulario{
+        display:grid;
+        grid-template-columns: repeat(2,1fr);
+        grid-template-rows: repeat(2, auto);
+        justify-items: center;
+        grid-auto-flow: column;
+    }    
+
+    input,select, button[type="submit"]{
+        width: 50%;
+    }
+    h2{
+        grid-column: 1 / -1;
+    }
+    
+    label[for="contraseña"],label[for="confirmar-contraseña"]{
+        grid-column: 2;
+    }
+
+    .btn-login{
+        grid-column: 1 / -1;
+        max-width:25%;
+    }
+
+    
+}

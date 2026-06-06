@@ -1,0 +1,118 @@
+:root{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --altura-botones: 5vh;
+    --color-botones: #ffc2f2;
+    --br-componentes: 1em;
+    --borde-componentes: 2px solid black;
+    --bg-body:  #d883c6;
+    --bg-main: white;
+    --width-main:90%;
+}
+
+html{
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+header,footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10%;
+    width:100%;
+}
+body{
+    background-color: var(--bg-body);
+    height: 100%;
+    width: 100vw;
+    display:flex;
+    gap:1em;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+main {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    width: var(--width-main);
+    height:90%;
+    justify-self: center;
+    border-radius: var(--br-componentes);
+    border: var(--borde-componentes);
+}
+table{
+    border-collapse: collapse;
+}
+
+tr {
+  border: var(--borde-componentes);
+}
+input,button{
+    padding: 0 .5rem;
+}
+
+button{
+    height:var(--altura-botones);
+    background-color: var(--color-botones);
+    border-radius: var(--br-componentes);
+    border: var(--borde-componentes);   
+    width:100%;
+}
+
+input,select{
+    width: 100%;
+    height:var(--altura-botones);
+}
+
+button:hover, select:hover{
+    cursor: pointer;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+}
+
+footer, header{
+    width: var(--width-main);
+}
+
+header h1, footer p{
+    text-align: center;
+    background-color: var(--bg-main);
+    border-radius: var(--br-componentes);
+    padding:.4rem 1rem;
+    border: var(--borde-componentes);
+    width:100%;
+}
+
+label{
+    width: 100%;
+    height:100%;
+    display: flex;
+    gap:.2em;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+
+@media  (min-width: 600px) {
+    :root{
+        --width-main: 95%;
+    }
+   
+}
+ 
+.modo-oscuro{
+    background-color: black;
+    color: beige;
+}
