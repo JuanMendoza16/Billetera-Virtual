@@ -1,0 +1,765 @@
+Estructura y Arquitectura del Proyecto:
+Archivo: contexto.py
+Carpeta: css
+    Archivo: billetera.css
+    Archivo: cuenta.css
+    Archivo: global.css
+    Archivo: historial.css
+    Archivo: login.css
+    Archivo: pagina-principal.css
+    Archivo: panel-administrador.css
+    Archivo: register.css
+    Archivo: sanitizador.css
+Carpeta: html
+    Archivo: login.html
+    Archivo: pagina-principal.html
+    Archivo: panel-administrador.html
+    Archivo: register.html
+Carpeta: img
+    Archivo: ejemplo.jpg
+Carpeta: js
+    Archivo: register.js
+
+Contenido del Código Fuente:
+
+Archivo: .\css\billetera.css
+------------------------------------------------------------
+.formulario-transferencia{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap:1em;
+    padding: 1em;
+}
+
+.contenedor-datos-transferencia{
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    margin:2em 0;
+}
+
+
+Archivo: .\css\cuenta.css
+------------------------------------------------------------
+.btn-pestana-cuenta{
+    height:var(--altura-botones);
+    background-color: var(--color-botones);
+}
+
+.contenedor-cuenta{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-datos-cuenta,.contenedor-btn-cuenta{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-height: 45%;
+    width:70%;
+    gap:2em;
+}
+
+.foto-perfil{
+    margin-top: 10%;
+    width: 50%;
+    height: auto;
+    max-width: 300px;
+    border-radius: 50%;
+}
+
+Archivo: .\css\global.css
+------------------------------------------------------------
+:root{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --altura-botones: 3.5em;
+    --color-botones: #ffc2f2;
+    --br-componentes: 1em;
+    --borde-componentes: 2px solid black;
+    --bg-body:  #d883c6;
+    --bg-main: white;
+    --width-main:90%;
+}
+
+header,footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10%;
+    width:100%;
+}
+body{
+    background-color: var(--bg-body);
+    height: 100%;
+    width: 100vw;
+    display:flex;
+    gap:1em;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+main {
+    background-color: white;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width:var(--width-main);
+    height:90%;
+    justify-self: center;
+    border-radius: var(--br-componentes);
+    border: var(--borde-componentes);
+}
+
+input,button{
+    padding: 0 .5rem;
+}
+
+button{
+    height:var(--altura-botones);
+    background-color: var(--color-botones);
+    border-radius: var(--br-componentes);
+    border: var(--borde-componentes);   
+    width:100%;
+}
+
+input,select{
+    width: 100%;
+    height:var(--altura-botones);
+}
+
+button:hover, select:hover{
+    cursor: pointer;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+}
+
+h1{
+    text-align: center;
+    font-size: 1.4rem;
+    background-color: var(--bg-main);
+    border-radius: var(--br-componentes);
+    padding:.4rem 1rem;
+    border: var(--borde-componentes);
+    width: var(--width-main);
+}
+
+label{
+    width: 100%;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+
+@media  (min-width: 600px) {
+    main{
+        width: 95%;
+    }
+   
+}
+ 
+.modo-oscuro{
+    background-color: black;
+    color: beige;
+}
+
+Archivo: .\css\historial.css
+------------------------------------------------------------
+.contenedor-historial{
+    width:100%;
+    padding:1em;
+    display: flex;
+    flex-direction: column;
+    gap:2em;
+}
+
+tbody,thead{
+    flex:1;
+}
+
+thead{
+    max-height: 5%;
+}
+
+.contenedor-historial tr{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.contenedor-historial td, .contenedor-historial th{
+    display: flex;
+    flex:1;
+    margin-left: .5em;
+    overflow-x:auto;
+    align-items: center;
+}
+
+
+Archivo: .\css\login.css
+------------------------------------------------------------
+.formulario{
+    background-color: white;
+    display:flex;
+    flex-direction: column;
+    gap:1em;
+    align-items: center;
+    justify-content: center;
+    height:100%;
+    width: 100%;
+    padding: 1em;
+    border-radius: var(--br-componentes) ;
+}
+
+.rol-input, .usuario-input, .contraseña-input{
+    text-align: center;
+}
+
+.btn-login{
+    min-height:var(--altura-botones);
+}
+
+p{
+    margin-bottom: 1em;
+}
+ 
+@media (min-width: 600px) {
+    .formulario{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+        grid-template-rows: repeat(3, auto);
+    }    
+
+    input,select, button[type="submit"]{
+        width: 50%;
+    }
+    h2{
+        grid-column: -1 / 1;
+    }
+    label[for="rol"]{
+        width:50%;
+        grid-column: 1 / -1;
+    
+    }
+    .btn-login{
+        grid-column: 1 / -1;
+    }
+
+    p{
+        margin-bottom: 2em;
+    }
+
+}
+
+Archivo: .\css\pagina-principal.css
+------------------------------------------------------------
+.botones-paginas{
+    width: 90%;
+    display: flex;
+    gap:1em;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pestana{
+    width:100%;
+    height:100%;
+}
+.activo{
+    display:block;
+}
+
+.inactivo{
+    display:none;
+}
+
+Archivo: .\css\panel-administrador.css
+------------------------------------------------------------
+.contenedor-transferencias, .contenedor-cuentas{
+    height: 100%;
+}
+
+table{
+    width:100%;
+    padding:1em;
+    display: flex;
+    flex-direction: column;
+    gap:2em;
+}
+
+tbody,thead{
+    flex:1;
+}
+
+thead{
+    max-height: 5%;
+}
+
+
+tr{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+tr img{
+    width: 50px;
+    height: auto;
+    border-radius: 50%;
+}
+
+td,th{
+    display: flex;
+    flex:1;
+    margin-left: .5em;
+    overflow-x:auto;
+    align-items: center;
+}
+
+th{
+    justify-content: left;
+}
+
+
+Archivo: .\css\register.css
+------------------------------------------------------------
+.formulario{
+    font-size:inherit;
+    background-color: white;
+    display:flex;
+    flex-direction: column;
+    gap:1em;
+    align-items: center;
+    justify-content: center;
+    height:100%;
+    width: 100%;
+    padding: 1em;
+    border-radius: var(--br-componentes) ;
+}
+
+
+.usuario-input, .alias-input, .contraseña-input, .confirmar-contraseña-input, .rol-input{
+    width:100%;
+    height: 2rem;
+}
+
+.rol-input{
+    text-align: center;
+}
+.btn-login{
+    width:100%;
+}
+
+p{
+    margin-bottom: 1em;
+}
+
+Archivo: .\css\sanitizador.css
+------------------------------------------------------------
+* {
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+select {
+  -webkit-appearance: none; /* Safari and Chrome */
+  -moz-appearance: none;    /* Firefox */
+  appearance: none;         /* Standard */
+  background-image: none;   /* Removes background images used as arrows in some frameworks */
+}
+
+Archivo: .\html\login.html
+------------------------------------------------------------
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Billetera Virtual</title>
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <header></header>
+    <main>
+        <form method="POST" action="../html/pagina-principal.html" class="formulario" >
+            <h2>Inicio de Sesión</h2>
+                <label for="usuario">
+                    <p>Usuario</p>
+                    <input id="usuario" class="usuario-input" type="text" required>
+                </label>
+            
+                <label for="contraseña">
+                    <p>Contraseña</p>
+                    <input id="contraseña" class="contraseña-input" type="password" required>
+                </label>
+            
+                <label for="rol">
+                    <p>Rol</p>
+                    <select id="rol" class="rol-input" required>
+                        <option value="alumno" selected>Alumno</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </label>
+            <br>
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </form>
+        <p><a href="../html/register.html">¿No tenés cuenta? Regístrate aquí</a></p>
+    </main>
+   <footer>
+   </footer>
+</body>
+</html>
+
+Archivo: .\html\pagina-principal.html
+------------------------------------------------------------
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pagina-principal.css">
+
+    <link rel="stylesheet" href="../css/billetera.css">
+    <link rel="stylesheet" href="../css/historial.css">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <title>Billetera Virtual</title>
+</head>
+<body>
+    <header>
+        <h1>Billetera Virtual</h1>
+    </header>
+    <main>
+        <section id="transferir-seccion" class="pestana action">
+            <article class=".contenedor-transacciones">
+                <form method="POST" action="html/pagina-principal.html" class="formulario-transferencia">
+                    <h2>Billetera Virtual</h2>
+                    <h3>Ingrese aquí la información para la transferencia</h3>
+                    <div class="contenedor-datos-transferencia">
+                        <label for="alias-receptor">
+                            Alias: <input id="alias-receptor" class="alias-input" type="text" placeholder="Nombre de la cuenta a transferir" required>
+                        </label>
+                        <label for="monto">
+                            Monto: <input id="monto" class="monto-input" type="number" placeholder="El monto a transferir" required>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-transaccion">Enviar Fondos</button>
+                </form>
+            </article>
+        </section>
+        <section id="historial-seccion"  class="pestana inactivo">
+            <table class="contenedor-historial">
+                 <thead>
+                    <tr>
+                        <th scope="col">Destinatario</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Monto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td scope="row"><strong>alias.123</strong></td>
+                        <td scope="row"><time datetime="">Hoy</time></td>
+                        <td scope="row">9999999</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="cuenta-seccion" class="pestana inactivo">
+            <article class="contenedor-cuenta">
+
+                <div class="contenedor-datos-cuenta">
+                    <img src="../img/ejemplo.jpg" alt="Foto de perfil" class="foto-perfil"/>
+                    <button id="btn-modo-oscuro">Modo Oscuro</button>
+                </div>
+                <div class="contenedor-btn-cuenta">
+                    <button class="btn-pestana-cuenta" id="btn-cerrar-sesion">Cerrar Sesión</button>
+                    <button class="btn-pestana-cuenta" id="btn-cambiar-cuenta">Cambiar Cuenta</button>
+                    <button class="btn-pestana-cuenta" id="btn-editar-cuenta">Editar Cuenta</button>
+                    <button class="btn-pestana-cuenta" id="btn-eliminar-cuenta">Eliminar Cuenta</button>
+                </div>
+            </article>
+            
+        </section>
+    </main>
+    <footer>
+        <nav class="botones-paginas">
+            <button id="btn-transferir" class="btn-cambio-pagina" >Transferir</button>
+            <button id="btn-historial" class="btn-cambio-pagina" >Historial</button>
+            <button id="btn-cuenta" class="btn-cambio-pagina" >Cuenta</button>
+        </nav>
+    </footer>
+</body>
+<script>
+    const botones = document.querySelectorAll('.btn-cambio-pagina');   
+    const pestanas = document.querySelectorAll('.pestana');
+    function cambiarPestana(id){
+        switch (id){
+            case ("btn-transferir"):
+                pestanas.forEach(pestana =>{
+                    if (pestana.id === "transferir-seccion"){
+
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+            case ("btn-historial"):
+                pestanas.forEach(pestana =>{
+
+                    if (pestana.id === "historial-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+            
+            case ("btn-cuenta"):
+                pestanas.forEach(pestana =>{
+
+                    if (pestana.id === "cuenta-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+        }
+
+    }
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", e=>{
+            const id = e.target.id;
+            cambiarPestana(id);
+        });
+        
+    })
+    
+    ;
+</script>
+</html>
+
+
+Archivo: .\html\panel-administrador.html
+------------------------------------------------------------
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pagina-principal.css">
+
+    <link rel="stylesheet" href="../css/panel-administrador.css">
+
+    <title>Panel Admin. Billetera Virtual</title>
+</head>
+<body>
+    <header>
+        <h1>Panel Admin. Billetera Virtual</h1>
+    </header>
+    <main id="admin-tabla">
+        <!-- <article class="contenedor-filtros">
+
+            <label for="input-usuario">
+                Buscar por Alias:
+            </label>
+            <input type="text" id="input-usuario" placeholder="Alias">
+        </article> -->
+       <section  id="transferencias-seccion" class="pestana activo">
+            <table class="contenedor-transferencias">
+                 <thead>
+                    <tr>
+                        <th scope="col">Emisor</th>
+                        <th scope="col">Receptor</th>
+                        <th scope="col">Monto</th>
+                        <th scope="col">Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td scope="row"><strong>emisor.123</strong></td>
+                        <td scope="row"><strong>receptor.123</strong></td>
+                        <td scope="row"><time datetime="">Hoy</time></td>
+                        <td scope="row">9999999</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="cuentas-seccion" class="pestana inactivo">
+            <table class="contenedor-cuentas">
+                 <thead>
+                    <tr>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Alias</th>
+                        <th scope="col">Creación</th>
+                        <th scope="col">Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td scope="row"><img src="../img/ejemplo.jpg" alt="Imagen de Perfil" /></td>
+                        <td scope="row"><strong>emisor.123</strong></td>
+                        <td scope="row"><time datetime="">Hoy</time></td>
+                        <td scope="row">9999999</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <nav class="botones-paginas">
+            <button id="btn-transferencias" class="btn-cambio-pagina" >Transferencias</button>
+            <button id="btn-cuentas" class="btn-cambio-pagina" >Cuentas</button>
+        </nav>
+    </footer>
+</body>
+<script>
+    const botones = document.querySelectorAll('.btn-cambio-pagina');   
+    const pestanas = document.querySelectorAll('.pestana');
+    function cambiarPanel(id){
+        switch (id){
+            case ("btn-transferencias"):
+                pestanas.forEach(pestana =>{
+                    if (pestana.id === "transferencias-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+            case ("btn-cuentas"):
+                pestanas.forEach(pestana =>{
+                    if (pestana.id === "cuentas-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+        }
+
+    }
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", e=>{
+            const id = e.target.id;
+            cambiarPanel(id);
+        });
+        
+    })
+    
+    ;
+</script>
+</html>
+
+
+Archivo: .\html\register.html
+------------------------------------------------------------
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Billetera Virtual</title>
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+    <header></header>
+    <main>
+        <form method="POST" class="formulario" >
+            <h2>Registro</h2>
+            <label for="usuario">
+                <p>Usuario</p>
+            </label>
+            <input id="usuario" class="usuario-input" type="text" required>
+            <label for="contraseña">
+                <p>Contraseña</p>
+            </label>
+            <input id="contraseña" class="contraseña-input" type="password" required>
+             <label for="confirmar-contraseña">
+                <p>Confirmar Contraseña</p>
+            </label>
+            <input id="confirmar-contraseña" class="confirmar-contraseña-input" type="password" required>
+            <label for="rol">
+                <p>Rol</p>
+            </label>
+            <select id="rol" class="rol-input" required>
+                <option value="alumno" selected>Alumno</option>
+                <option value="admin">Administrador</option>
+            </select>
+             <label for="alias">
+                <p>Alias</p>
+            </label>
+            <input id="alias" class="alias-input" type="text" required>
+            <br>
+            <button type="submit" class="btn-login">Registrarse</button>
+        </form>
+        <p><a href="login.html">¿Ya tenés cuenta? Iniciá sesión acá</a></p>
+    </main>
+   <footer>
+   </footer>
+</body>
+    <script src="../js/register.js"></script>
+</html>
+
+Archivo: .\js\register.js
+------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.formulario'); 
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+    });
+});
+
+const usuarioInput = document.getElementById('usuario');
+const aliasInput = document.getElementById('alias');
+const contraseñaInput = document.getElementById('contraseña');
+const confirmarContraseñaInput = document.getElementById('confirmar-contraseña');
+const rolInput = document.getElementById('rol');
+const labelAlias = document.querySelector('label[for="alias"]');   
+rolInput.addEventListener('change', function() {
+    if (rolInput.value === 'admin') {
+        aliasInput.style.visibility = 'hidden';
+        labelAlias.style.visibility = 'hidden';
+
+    }else{
+        aliasInput.style.visibility = 'visible';
+        labelAlias.style.visibility = 'visible';
+    }
+});
+
+

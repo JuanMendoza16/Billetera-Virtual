@@ -1,0 +1,139 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/sanitizador.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pagina-principal.css">
+
+    <link rel="stylesheet" href="../css/billetera.css">
+    <link rel="stylesheet" href="../css/historial.css">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <title>Billetera Virtual</title>
+</head>
+<body>
+    <header>
+        <h1>Billetera Virtual</h1>
+    </header>
+    <main>
+        <section id="transferir-seccion" class="pestana action">
+            <article class=".contenedor-transacciones">
+                <form method="POST" action="html/pagina-principal.html" class="formulario-transferencia">
+                    <h2>Transferir</h2>
+                    <h3>Ingrese aquí la información para la transferencia</h3>
+                    <div class="contenedor-datos-transferencia">
+                        <label for="alias-receptor">
+                            Alias: <input id="alias-receptor" class="alias-input" type="text" placeholder="Nombre de la cuenta a transferir" required>
+                        </label>
+                        <label for="monto">
+                            Monto: <input id="monto" class="monto-input" type="number" placeholder="El monto a transferir" required>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-transaccion">Enviar Fondos</button>
+                </form>
+            </article>
+        </section>
+        <section id="historial-seccion"  class="pestana inactivo">
+            <table class="contenedor-historial">
+                 <thead>
+                    <tr>
+                        <th scope="col">Destinatario</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Monto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td scope="row"><strong>alias.123</strong></td>
+                        <td scope="row"><time datetime="">Hoy</time></td>
+                        <td scope="row">9999999</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="cuenta-seccion" class="pestana inactivo">
+            <article class="contenedor-cuenta">
+
+                <div class="contenedor-datos-cuenta">
+                    <img src="../img/ejemplo.jpg" alt="Foto de perfil" class="foto-perfil"/>
+                    <p class="alias"><Strong>Alias.123</Strong></p>
+                    <p class="saldo"><strong>$123456789</strong></p>
+                    <time class="fecha-creacion" datetime="">Creada el: <strong>10/10/10</strong></time>
+
+                    <button id="btn-modo-oscuro">Modo Oscuro</button>
+                </div>
+                <div class="contenedor-btn-cuenta">
+                    <button class="btn-pestana-cuenta" id="btn-cerrar-sesion">Cerrar Sesión</button>
+                    <button class="btn-pestana-cuenta" id="btn-cambiar-cuenta">Cambiar Cuenta</button>
+                    <button class="btn-pestana-cuenta" id="btn-editar-cuenta">Editar Cuenta</button>
+                    <button class="btn-pestana-cuenta" id="btn-eliminar-cuenta">Eliminar Cuenta</button>
+                </div>
+            </article>
+            
+        </section>
+    </main>
+    <footer>
+        <nav class="botones-paginas">
+            <button id="btn-transferir" class="btn-cambio-pagina" >Transferir</button>
+            <button id="btn-historial" class="btn-cambio-pagina" >Historial</button>
+            <button id="btn-cuenta" class="btn-cambio-pagina" >Cuenta</button>
+        </nav>
+    </footer>
+</body>
+<script>
+    const botones = document.querySelectorAll('.btn-cambio-pagina');   
+    const pestanas = document.querySelectorAll('.pestana');
+    function cambiarPestana(id){
+        switch (id){
+            case ("btn-transferir"):
+                pestanas.forEach(pestana =>{
+                    if (pestana.id === "transferir-seccion"){
+
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+            case ("btn-historial"):
+                pestanas.forEach(pestana =>{
+
+                    if (pestana.id === "historial-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+            
+            case ("btn-cuenta"):
+                pestanas.forEach(pestana =>{
+
+                    if (pestana.id === "cuenta-seccion"){
+                        pestana.classList.remove("inactivo");
+                        pestana.classList.add("activo");
+                    }else{
+                        pestana.classList.remove("activo");
+                        pestana.classList.add("inactivo");
+                    }
+                })
+                break;
+        }
+
+    }
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", e=>{
+            const id = e.target.id;
+            cambiarPestana(id);
+        });
+        
+    })
+    
+    ;
+</script>
+</html>
