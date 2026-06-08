@@ -43,13 +43,14 @@
             </table>
         </section>
         <section id="cuentas-seccion" class="pestana inactivo">
-            <table class="contenedor-cuentas">
-                 <thead>
-                    <tr>
-                        <th scope="col">Imagen</th>
-                        <th scope="col">Alias</th>
-                        <th scope="col">Creación</th>
-                        <th scope="col">Saldo</th>
+            <section class="contenedor-cuentas">
+                <table class="contenedor-tabla-cuentas">
+                    <thead>
+                        <tr>
+                            <th scope="col">Imagen</th>
+                            <th scope="col">Alias</th>
+                            <th scope="col">Creación</th>
+                            <th scope="col">Saldo</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,6 +62,16 @@
                     </tr>
                 </tbody>
             </table>
+            <article class="contenedor-agregar-saldo">
+                <label for="agregar-saldo-input">
+                    Agregar saldo: <input id="agregar-saldo-input" class="agregar-saldo-input" type="number" placeholder="El monto a agregar" required>
+                </label>
+                <label for="usuario-saldo-input">
+                    Usuario: <input id="usuario-saldo-input" class="usuario-saldo-input" type="text" placeholder="Usuario a recargar" required>
+                </label>
+                <button>Recargar</button>
+            </article>
+            </section>
         </section>
     </main>
     <footer>
