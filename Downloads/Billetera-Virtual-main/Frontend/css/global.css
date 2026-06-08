@@ -23,7 +23,7 @@ header,footer{
 }
 body{
     background-color: var(--bg-body);
-    height: 100%;
+    height: 100vh;
     width: 100vw;
     display:flex;
     gap:1em;
@@ -38,15 +38,19 @@ main {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    
     width: var(--width-main);
-    height:90%;
+    height:80%;
     justify-self: center;
     border-radius: var(--br-componentes);
     border: var(--borde-componentes);
 }
 table{
     border-collapse: collapse;
+    min-height: 0;
+}
+
+tbody{
+    overflow-y:auto;
 }
 
 tr {

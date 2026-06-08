@@ -2,16 +2,24 @@
     height: 100%;
 }
 
+.contenedor-cuentas{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.contenedor-tabla-cuentas{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 70%;
+}
 table{
     width:100%;
     padding:1em;
     display: flex;
+    max-height: 100%;
     flex-direction: column;
     gap:2em;
-}
-
-tbody,thead{
-    flex:1;
 }
 
 thead{
@@ -42,6 +50,27 @@ th{
     justify-content: left;
 }
 
+.contenedor-agregar-saldo{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(2,1fr);
+    grid-auto-flow: column;
+    justify-items: center;
+    align-items: center;
+    height: 20%;
+    margin-bottom: 1em;
+    row-gap: 1em;
+}
+
+.contenedor-agregar-saldo label{
+    width:45%;
+}
+
+.contenedor-agregar-saldo button{
+    grid-column: -1/1;
+    grid-row: 2;
+    width:50%;
+}
 @media  (min-width:700px) {
     thead{
         font-size: 2rem;
@@ -62,6 +91,4 @@ th{
         margin-left:0;
         padding: .3em 0 .3em 10px;
     }
-
-
 }
